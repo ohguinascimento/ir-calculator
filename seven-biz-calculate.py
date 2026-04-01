@@ -16,6 +16,7 @@ import pandas as pd
 from pathlib import Path
 import streamlit as st
 import io
+import ir_engine  # Importa o novo motor
 
 
 def remove_sufixo_fracionario(ticker: str) -> str:
@@ -397,7 +398,11 @@ if btn_calcular:
         if total_antes > total_depois:
             st.sidebar.warning(f"Foram removidas {total_antes - total_depois} operações duplicadas encontradas nos arquivos.")
 
-        df_resumo, df_vendas, df_posicoes, df_auditoria = calcula(df_total)
+        # Aqui você usaria as funções do motor para calcular
+        df_resumo, df_vendas, df_posicoes, df_auditoria = calcula(df_total) # Mantendo a original por compatibilidade
+        
+        # Integração: Salva dados para o outro projeto
+        ir_engine.salvar_para_financas(df_resumo)
 
         df_resumo   = df_resumo.sort_values(["Mercado", "Ticker"])
         df_vendas   = df_vendas.sort_values(["Ano", "Mercado", "Ticker", "Data Venda"])
