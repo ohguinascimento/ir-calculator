@@ -1,6 +1,6 @@
 # IR Calculator
 
-Calcula preço médio de compra e lucro/prejuízo por venda, gerando um relatório Excel separado por ano para auxiliar na declaração do Imposto de Renda.
+Interface Web para cálculo de preço médio, lucro/prejuízo (Day Trade e Swing Trade) e relatórios de IR para ativos B3 e Internacionais.
 
 ---
 
@@ -11,7 +11,7 @@ Hoje a b3 não da suporte mais a integração pela api oficial, apenas sendo pos
 ## Instalação
 
 ```bash
-pip install pandas openpyxl
+pip install pandas openpyxl streamlit
 ```
 
 ---
@@ -35,10 +35,10 @@ Salve como `nacional.xlsx` na pasta do script.
 Exporte o histórico de operações do Status Invest e salve como `status-invest.xlsx`. O script detecta automaticamente a categoria de cada ativo:
 
 | Categoria no arquivo | Mercado no relatório |
-|---|---|
-| Ações, FII, ETF, BDR | Nacional |
-| Stocks, ETF Exterior | Internacional |
-| Tesouro direto | Tesouro Direto |
+| -------------------- | -------------------- |
+| Ações, FII, ETF, BDR | Nacional             |
+| Stocks, ETF Exterior | Internacional        |
+| Tesouro direto       | Tesouro Direto       |
 
 **Opção C — Arquivo da corretora (ativos internacionais)**
 
@@ -46,32 +46,22 @@ Exportado pela corretora (Inter, Apex, etc.) com as colunas: `Data operação`, 
 
 ---
 
-### 2. Configure o script
+### 2. Execute a aplicação
 
-Abra `seven-biz-calculate.py` e ajuste as variáveis no topo:
-
-```python
-ARQUIVO_NACIONAL      = "nacional.xlsx"       # ou None
-ARQUIVO_INTERNACIONAL = "internacional.xlsx"  # ou None
-ARQUIVO_STATUS_INVEST = "status-invest.xlsx"  # ou None
-```
-
-Os três podem ser usados juntos ou separados.
-
-### 3. Execute
+A aplicação agora roda via navegador. No terminal, execute:
 
 ```bash
-python3 seven-biz-calculate.py
+streamlit run seven-biz-calculate.py
 ```
 
 Gera o arquivo `resultado_ir.xlsx` com as abas:
 
-| Aba | Conteúdo |
-|---|---|
-| Carteira Atual | Posição atual: qtd, custo total, preço médio |
-| Vendas XXXX | Detalhe de cada venda do ano |
-| Resumo XXXX | Posição em 31/12 + resultado das vendas — use para declarar o IR |
-| Todas as Vendas | Histórico completo de vendas |
+| Aba             | Conteúdo                                                         |
+| --------------- | ---------------------------------------------------------------- |
+| Carteira Atual  | Posição atual: qtd, custo total, preço médio                     |
+| Vendas XXXX     | Detalhe de cada venda do ano                                     |
+| Resumo XXXX     | Posição em 31/12 + resultado das vendas — use para declarar o IR |
+| Todas as Vendas | Histórico completo de vendas                                     |
 
 ---
 
@@ -91,7 +81,6 @@ Gera o arquivo `resultado_ir.xlsx` com as abas:
 - Sugestão de DARF a pagar por mês
 - Emular um navegador via [req](https://github.com/imroc/req) em go, logar na b3 e puxar os dados automatizando o processo
 - CLI completa, extração via pdf, customização de local de preenchimento do local do IR
-  
 
 ---
 
@@ -104,4 +93,3 @@ Pull requests são bem-vindos. Para mudanças maiores, abra uma issue primeiro p
 ## Licença
 
 [Apache 2.0](LICENSE)
-
