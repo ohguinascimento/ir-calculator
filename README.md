@@ -2,9 +2,12 @@
 
 Plataforma de investimentos:
 
-1 - Calcula preço médio de compra e lucro/prejuízo por venda, 
+1 - Calcula preço médio de compra e lucro/prejuízo por venda,
+
 2 - Declaração do IR
+
 3 - Open source, sendo apenas necessário importar o xlsx da b3 
+
 4 - Pare de pagar plataformas, coloque o xlsx no google drive com permissão de view com o slug: date-region. O sistema concatena as datas e gera a consolidação da carteira
 
 ---
