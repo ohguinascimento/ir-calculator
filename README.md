@@ -1,6 +1,6 @@
 # Open B3
 
-Plataforma de investimentos:
+Plataforma de investimentos open source:
 
 1 - Calcula preço médio de compra e lucro/prejuízo por venda,
 
