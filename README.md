@@ -8,7 +8,9 @@ Plataforma de investimentos:
 
 3 - Open source, sendo apenas necessário importar o xlsx da b3 
 
-4 - Pare de pagar plataformas, coloque o xlsx no google drive com permissão de view com o slug: date-region. O sistema concatena as datas e gera a consolidação da carteira
+4 - Pare de pagar plataformas, coloque o xlsx no google drive com permissão de view com o slug: date-region.
+
+5 - O sistema concatena as datas e gera a consolidação da carteira
 
 ---
 
