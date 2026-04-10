@@ -78,6 +78,7 @@ O projeto ainda está recebendo novas implementações. A lista de recursos a se
 - [ ] **Tratamento de Desdobramentos e Grupamentos:** Ajustar automaticamente as quantidades e os preços médios quando ocorrerem splits ou inplits nas companhias.
 - [ ] **Buscador de Dados da B3 ao Vivo:** Puxar informações e indicadores extras diretamente da internet (cotação do momento, setores, gráficos de variação).
 - [ ] **Controle de Proventos:** Integrar e exibir os dividendos e JSCP a partir das informações consolidadas da bolsa.
+- [ ] **Testes**: - Bateria de testes para open source
 
 ---
 
