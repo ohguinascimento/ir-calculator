@@ -56,3 +56,17 @@ O projeto ainda está recebendo novas implementações. A lista de recursos a se
 - [ ] **Buscador de Dados da B3 ao Vivo:** Puxar informações e indicadores extras diretamente da internet (cotação do momento, setores, gráficos de variação).
 - [ ] **Controle de Proventos:** Integrar e exibir os dividendos e JSCP a partir das informações consolidadas da bolsa.
 
+---
+
+## 🤝 Como Contribuir
+
+Sendo um projeto com o código totalmente aberto (**Open Source**), contribuições da comunidade são sempre muito bem-vindas! Seja com novas ideias, ajustes visuais ou lógicas no backend. Para contribuir:
+
+1. Faça um **Fork** deste repositório
+2. Crie uma branch com a sua novidade (`git checkout -b feature/minha-melhoria`)
+3. Adicione suas alterações à staging e faça um commit (`git commit -m 'Adiciona funcionalidade X'`)
+4. Envie o código para o seu repositório (`git push origin feature/minha-melhoria`)
+5. Abra um novo **Pull Request (PR)**!
+
+*O processo de aceitação se resume a uma análise inicial que estou fazendo pessoalmente (revisando logicamente os PRs abertos).* Sinta-se à vontade para criar uma *Issue* em caso de sugestões de recursos ou problemas encontrados!
+
