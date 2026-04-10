@@ -2,9 +2,9 @@
 
 Uma plataforma web **rápida e minimalista**, construída em **Python e com poucas libs** (apenas o essencial, como Flask e Pandas), focada em alta performance e simplicidade. 
 
-O que começou como um simples script de cálculo para o Imposto de Renda agora evoluiu para uma **Plataforma de Investimentos** interativa! Nela, você pode visualizar seu painel de alocação, lucros e patrimônio exportando diretamente as negociações oficiais da bolsa.
+Nesta plataforma você pode importar os dados oficiais da bolsa para **listar seus investimentos**, **calcular o preço médio automaticamente**, visualizar **gráficos de alocação**, realizar **análises de patrimônio e rentabilidade** e, como recurso principal, **exportar os relatórios detalhados diretamente para a declaração do Imposto de Renda (IR)**.
 
-## 🚀 Como Funciona (Passo a Passo de Exportação)
+## Como Funciona (Passo a Passo de Exportação)
 
 Para popular seu dashboard, você precisa apenas do arquivo de negociações emitido pela B3. Siga estes 4 passos:
 
@@ -25,7 +25,7 @@ Com o arquivo `.xlsx` gerado, basta arrastar e soltar na interface do Open B3! A
 
 ---
 
-## � Declaração de Imposto de Renda (Relatório Excel)
+## Declaração de Imposto de Renda (Relatório Excel)
 
 O cálculo de Imposto de Renda (IR) é um dos recursos originais mais fortes do projeto. Ao clicar no botão **Exportar XLSX (Imposto de Renda)** na interface, os dados extraídos geram abas prontas para sua declaração:
 
@@ -35,7 +35,7 @@ O cálculo de Imposto de Renda (IR) é um dos recursos originais mais fortes do 
 
 ---
 
-## �💻 Como rodar em 3 comandos
+## Como rodar em 3 comandos
 
 O uso de Docker torna tudo padronizado. Execute na raiz do projeto:
 
@@ -48,7 +48,7 @@ Acesse no seu navegador: [http://localhost:5000/](http://localhost:5000/) ou `ht
 
 ---
 
-## 🚧 Próximas Etapas (Roadmap)
+## Próximas Etapas (Roadmap)
 
 O projeto ainda está recebendo novas implementações. A lista de recursos a serem concluídos em breve inclui:
 
