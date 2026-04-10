@@ -37,6 +37,27 @@ O cálculo de Imposto de Renda (IR) é um dos recursos originais mais fortes do 
 
 ---
 
+## Estrutura do Projeto
+
+Abaixo a estrutura raiz do repositório de forma simplificada:
+
+```text
+open-b3/
+├── docs/              # Imagens e materiais de documentação
+├── services/          # Lógica de processamento e extração de dados
+├── static/            # Arquivos estáticos da interface web (CSS/JS)
+├── templates/         # Estruturas HTML renderizadas pelo Flask
+├── uploads/           # Repositório temporário para uploads em processamento
+├── app.py             # Ponto inicial do servidor Flask
+├── docker-compose.yml # Regras de orquestração de containers
+├── Dockerfile         # Receita da imagem do sistema
+├── generate_fake.py   # Criação de dados fictícios para testes locais
+├── requirements.txt   # Bibliotecas e pacotes Python necessários
+└── run.sh             # Comando facilitador para ações com Docker
+```
+
+---
+
 ## Como rodar em 3 comandos
 
 O uso de Docker torna tudo padronizado. Execute na raiz do projeto:
