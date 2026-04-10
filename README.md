@@ -46,7 +46,7 @@ chmod +x run.sh
 ./run.sh --build
 ```
 
-Acesse no seu navegador: [http://localhost:5000/](http://localhost:5000/) ou `http://172.19.0.2:5000/`
+Acesse no seu navegador: `http://172.19.0.2:5000/`
 
 ---
 
@@ -74,7 +74,7 @@ Sendo um projeto com o código totalmente aberto (**Open Source**), contribuiç�
 
 ---
 
-## 📄 Licença
+##  Licença
 
 Este projeto está licenciado sob a **Licença MIT**. Sinta-se livre para usar, modificar e distribuir o código conforme necessário. Para mais detalhes, consulte o arquivo [LICENSE](LICENSE) do repositório.
 
