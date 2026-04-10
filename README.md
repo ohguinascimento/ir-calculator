@@ -79,6 +79,7 @@ O projeto ainda está recebendo novas implementações. A lista de recursos a se
 - [ ] **Buscador de Dados da B3 ao Vivo:** Puxar informações e indicadores extras diretamente da internet (cotação do momento, setores, gráficos de variação).
 - [ ] **Controle de Proventos:** Integrar e exibir os dividendos e JSCP a partir das informações consolidadas da bolsa.
 - [ ] **Testes**: - Bateria de testes para open source
+- [ ] **Versionamento**: Controle de versionamento, por enquanto, é apenas eu contribuindo e estou jogando na master, no futuro, fazer um sistema de versões
 
 ---
 
