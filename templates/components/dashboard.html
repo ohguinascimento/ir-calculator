@@ -1,0 +1,31 @@
+<div id="dashboard" class="hidden">
+    <div style="display: flex; justify-content: flex-end; margin-bottom: 1rem;">
+        <button id="btn-export" style="background-color: var(--primary); color: white; border: none; padding: 0.5rem 1rem; border-radius: 4px; cursor: pointer; display: flex; align-items: center; gap: 0.5rem;">
+            📊 Exportar XLSX (Imposto de Renda)
+        </button>
+    </div>
+    
+    <div class="kpi-grid">
+        <div class="kpi-card">
+            <div class="kpi-title">Patrimônio Total</div>
+            <div class="kpi-value" id="kpi-total">R$ 0,00</div>
+        </div>
+        <div class="kpi-card">
+            <div class="kpi-title">Quantidade de Ativos</div>
+            <div class="kpi-value" id="kpi-ativos">0</div>
+        </div>
+    </div>
+
+    <div class="charts-grid">
+        <div class="chart-card">
+            <canvas id="chartAtivos"></canvas>
+        </div>
+        <div class="chart-card">
+            <canvas id="chartTipos"></canvas>
+        </div>
+    </div>
+
+    <div class="accordion-container" id="accordion-container">
+        <!-- Preenchido via JS com base nos segmentos -->
+    </div>
+</div>

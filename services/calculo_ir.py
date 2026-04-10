@@ -237,100 +237,103 @@ def lucro_num(series) -> float:
 
 
 # ── MAIN ─────────────────────────────────────────────────────────────────────
-frames = []
-if ARQUIVO_NACIONAL and Path(ARQUIVO_NACIONAL).exists():
-    print(f"Carregando nacional: {ARQUIVO_NACIONAL}")
-    frames.append(carrega_nacional(ARQUIVO_NACIONAL))
-elif ARQUIVO_NACIONAL:
-    print(f"[AVISO] Arquivo nacional não encontrado: {ARQUIVO_NACIONAL}")
+# ── MAIN ─────────────────────────────────────────────────────────────────────
+if __name__ == "__main__":
+    frames = []
+    if ARQUIVO_NACIONAL and Path(ARQUIVO_NACIONAL).exists():
+        print(f"Carregando nacional: {ARQUIVO_NACIONAL}")
+        frames.append(carrega_nacional(ARQUIVO_NACIONAL))
+    elif ARQUIVO_NACIONAL:
+        print(f"[AVISO] Arquivo nacional não encontrado: {ARQUIVO_NACIONAL}")
 
-if ARQUIVO_INTERNACIONAL and Path(ARQUIVO_INTERNACIONAL).exists():
-    print(f"Carregando internacional: {ARQUIVO_INTERNACIONAL}")
-    frames.append(carrega_internacional(ARQUIVO_INTERNACIONAL))
-elif ARQUIVO_INTERNACIONAL:
-    print(f"[AVISO] Arquivo internacional não encontrado: {ARQUIVO_INTERNACIONAL}")
+    if ARQUIVO_INTERNACIONAL and Path(ARQUIVO_INTERNACIONAL).exists():
+        print(f"Carregando internacional: {ARQUIVO_INTERNACIONAL}")
+        frames.append(carrega_internacional(ARQUIVO_INTERNACIONAL))
+    elif ARQUIVO_INTERNACIONAL:
+        print(f"[AVISO] Arquivo internacional não encontrado: {ARQUIVO_INTERNACIONAL}")
 
-if ARQUIVO_STATUS_INVEST and Path(ARQUIVO_STATUS_INVEST).exists():
-    print(f"Carregando Status Invest: {ARQUIVO_STATUS_INVEST}")
-    frames.append(carrega_status_invest(ARQUIVO_STATUS_INVEST))
-elif ARQUIVO_STATUS_INVEST:
-    print(f"[AVISO] Arquivo Status Invest não encontrado: {ARQUIVO_STATUS_INVEST}")
+    if ARQUIVO_STATUS_INVEST and Path(ARQUIVO_STATUS_INVEST).exists():
+        print(f"Carregando Status Invest: {ARQUIVO_STATUS_INVEST}")
+        frames.append(carrega_status_invest(ARQUIVO_STATUS_INVEST))
+    elif ARQUIVO_STATUS_INVEST:
+        print(f"[AVISO] Arquivo Status Invest não encontrado: {ARQUIVO_STATUS_INVEST}")
 
-if not frames:
-    print("Nenhum arquivo encontrado. Ajuste ARQUIVO_NACIONAL / ARQUIVO_INTERNACIONAL no topo do script.")
-    exit(1)
+    if not frames:
+        print("Nenhum arquivo encontrado. Ajuste ARQUIVO_NACIONAL / ARQUIVO_INTERNACIONAL no topo do script.")
+        exit(1)
 
-df_total = pd.concat(frames, ignore_index=True)
-df_resumo, df_vendas, df_posicoes = calcula(df_total)
+    df_total = pd.concat(frames, ignore_index=True)
+    df_resumo, df_vendas, df_posicoes = calcula(df_total)
 
-df_resumo   = df_resumo.sort_values(["Mercado", "Ticker"])
-df_vendas   = df_vendas.sort_values(["Ano", "Mercado", "Ticker", "Data Venda"])
-df_posicoes = df_posicoes.sort_values(["Ano", "Mercado", "Ticker"])
+    df_resumo   = df_resumo.sort_values(["Mercado", "Ticker"])
+    df_vendas   = df_vendas.sort_values(["Ano", "Mercado", "Ticker", "Data Venda"])
+    df_posicoes = df_posicoes.sort_values(["Ano", "Mercado", "Ticker"])
 
-# ── Terminal ─────────────────────────────────────────────────────────────────
-pd.set_option("display.max_columns", None)
-pd.set_option("display.width", 200)
+    # ── Terminal ─────────────────────────────────────────────────────────────────
+    pd.set_option("display.max_columns", None)
+    pd.set_option("display.width", 200)
 
-print("\n" + "=" * 90)
-print("POSIÇÃO ATUAL DA CARTEIRA")
-print("=" * 90)
-print(df_resumo.to_string(index=False))
+    print("\n" + "=" * 90)
+    print("POSIÇÃO ATUAL DA CARTEIRA")
+    print("=" * 90)
+    print(df_resumo.to_string(index=False))
 
-if not df_vendas.empty:
-    for ano, grupo_ano in df_vendas.groupby("Ano"):
-        print(f"\n{'=' * 90}")
-        print(f"VENDAS {ano}  —  Lucro/Prejuízo realizado: R$ {lucro_num(grupo_ano['Lucro/Prejuízo']):,.2f}")
-        print("=" * 90)
-        print(grupo_ano.drop(columns=["Ano"]).to_string(index=False))
-
-# ── Excel ─────────────────────────────────────────────────────────────────────
-SAIDA = "resultado_ir.xlsx"
-with pd.ExcelWriter(SAIDA, engine="openpyxl") as writer:
-    # Aba: posição atual completa
-    df_resumo.to_excel(writer, sheet_name="Carteira Atual", index=False)
-
-    # Abas por ano: vendas + posição em 31/12
-    anos_vendas   = set(df_vendas["Ano"].unique()) if not df_vendas.empty else set()
-    anos_posicoes = set(df_posicoes["Ano"].unique()) if not df_posicoes.empty else set()
-    anos = sorted(anos_vendas | anos_posicoes)
-
-    for ano in anos:
-        # ── Aba Vendas {ano} ──────────────────────────────────────────────────
-        if ano in anos_vendas:
-            grupo_vendas = df_vendas[df_vendas["Ano"] == ano].drop(columns=["Ano"])
-            grupo_vendas.to_excel(writer, sheet_name=f"Vendas {ano}", index=False)
-
-        # ── Aba Resumo {ano}: posição em 31/12 + totais de vendas ─────────────
-        posicao_ano = (
-            df_posicoes[df_posicoes["Ano"] == ano]
-            .drop(columns=["Ano"])
-            .sort_values(["Mercado", "Ticker"])
-        )
-
-        # Totais de vendas desse ano por ticker
-        if ano in anos_vendas:
-            gv = df_vendas[df_vendas["Ano"] == ano]
-            totais = (
-                gv[gv["Lucro/Prejuízo"] != "N/D"]
-                .assign(lp=lambda d: pd.to_numeric(d["Lucro/Prejuízo"]))
-                .groupby(["Mercado", "Ticker"])
-                .agg(Total_Vendido=("Total Venda", "sum"),
-                     Lucro_Prejuizo=("lp", "sum"))
-                .reset_index()
-                .rename(columns={"Total_Vendido": "Total Vendido no Ano",
-                                  "Lucro_Prejuizo": "Lucro/Prejuízo no Ano"})
-            )
-            resumo_ano = posicao_ano.merge(totais, on=["Mercado", "Ticker"], how="left")
-        else:
-            resumo_ano = posicao_ano.copy()
-            resumo_ano["Total Vendido no Ano"]  = 0.0
-            resumo_ano["Lucro/Prejuízo no Ano"] = 0.0
-
-        resumo_ano.to_excel(writer, sheet_name=f"Resumo {ano}", index=False)
-
-    # Aba com todas as vendas juntas (histórico completo)
     if not df_vendas.empty:
-        df_vendas.to_excel(writer, sheet_name="Todas as Vendas", index=False)
+        for ano, grupo_ano in df_vendas.groupby("Ano"):
+            print(f"\n{'=' * 90}")
+            print(f"VENDAS {ano}  —  Lucro/Prejuízo realizado: R$ {lucro_num(grupo_ano['Lucro/Prejuízo']):,.2f}")
+            print("=" * 90)
+            print(grupo_ano.drop(columns=["Ano"]).to_string(index=False))
 
-print(f"\nSalvo em {SAIDA}")
-print("Abas: Carteira Atual | Vendas XXXX | Resumo XXXX (posição 31/12 + vendas do ano) | Todas as Vendas")
+    # ── Excel ─────────────────────────────────────────────────────────────────────
+    SAIDA = "resultado_ir.xlsx"
+    with pd.ExcelWriter(SAIDA, engine="openpyxl") as writer:
+        # Aba: posição atual completa
+        df_resumo.to_excel(writer, sheet_name="Carteira Atual", index=False)
+
+        # Abas por ano: vendas + posição em 31/12
+        anos_vendas   = set(df_vendas["Ano"].unique()) if not df_vendas.empty else set()
+        anos_posicoes = set(df_posicoes["Ano"].unique()) if not df_posicoes.empty else set()
+        anos = sorted(anos_vendas | anos_posicoes)
+
+        for ano in anos:
+            # ── Aba Vendas {ano} ──────────────────────────────────────────────────
+            if ano in anos_vendas:
+                grupo_vendas = df_vendas[df_vendas["Ano"] == ano].drop(columns=["Ano"])
+                grupo_vendas.to_excel(writer, sheet_name=f"Vendas {ano}", index=False)
+
+            # ── Aba Resumo {ano}: posição em 31/12 + totais de vendas ─────────────
+            posicao_ano = (
+                df_posicoes[df_posicoes["Ano"] == ano]
+                .drop(columns=["Ano"])
+                .sort_values(["Mercado", "Ticker"])
+            )
+
+            # Totais de vendas desse ano por ticker
+            if ano in anos_vendas:
+                gv = df_vendas[df_vendas["Ano"] == ano]
+                totais = (
+                    gv[gv["Lucro/Prejuízo"] != "N/D"]
+                    .assign(lp=lambda d: pd.to_numeric(d["Lucro/Prejuízo"]))
+                    .groupby(["Mercado", "Ticker"])
+                    .agg(Total_Vendido=("Total Venda", "sum"),
+                         Lucro_Prejuizo=("lp", "sum"))
+                    .reset_index()
+                    .rename(columns={"Total_Vendido": "Total Vendido no Ano",
+                                      "Lucro_Prejuizo": "Lucro/Prejuízo no Ano"})
+                )
+                resumo_ano = posicao_ano.merge(totais, on=["Mercado", "Ticker"], how="left")
+            else:
+                resumo_ano = posicao_ano.copy()
+                resumo_ano["Total Vendido no Ano"]  = 0.0
+                resumo_ano["Lucro/Prejuízo no Ano"] = 0.0
+
+            resumo_ano.fillna(0.0, inplace=True)
+            resumo_ano.to_excel(writer, sheet_name=f"Resumo {ano}", index=False)
+
+        # Aba com todas as vendas juntas (histórico completo)
+        if not df_vendas.empty:
+            df_vendas.to_excel(writer, sheet_name="Todas as Vendas", index=False)
+
+    print(f"\nSalvo em {SAIDA}")
+    print("Abas: Carteira Atual | Vendas XXXX | Resumo XXXX (posição 31/12 + vendas do ano) | Todas as Vendas")

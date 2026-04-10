@@ -1,117 +1,57 @@
-# Open B3
+# Open B3 - Plataforma de Investimentos
 
-Plataforma de investimentos open source:
+Uma plataforma web **rápida e minimalista**, construída em **Python e com poucas libs** (apenas o essencial, como Flask e Pandas), focada em alta performance e simplicidade. 
 
-1 - Calcula preço médio de compra e lucro/prejuízo por venda,
+O que começou como um simples script de cálculo para o Imposto de Renda agora evoluiu para uma **Plataforma de Investimentos** interativa! Nela, você pode visualizar seu painel de alocação, lucros e patrimônio exportando diretamente as negociações oficiais da bolsa.
 
-2 - Declaração do IR
+## 🚀 Como Funciona (Passo a Passo de Exportação)
 
-3 - Open source, sendo apenas necessário importar o xlsx da b3 
+Para popular seu dashboard, você precisa apenas do arquivo de negociações emitido pela B3. Siga estes 4 passos:
 
-4 - Pare de pagar plataformas, coloque o xlsx no google drive com permissão de view com o slug: date-region.
+1. Acesse o [Portal do Investidor da B3](https://login.b3.com.br/) e faça seu login.
+2. No menu principal, navegue até a aba **Extrato** e selecione **Negociação**.
+3. Filtre o período que deseja analisar e clique no botão **Baixar Extrato**.
+4. Na janela que abrir, selecione a opção com o ícone vermelho: **"Arquivo em Excel para ser importado em planilhas"**.
 
-5 - O sistema concatena as datas e gera a consolidação da carteira
+> **Imagens de Referência do Processo:**
+> 
+> ![Baixando Extrato B3](extrato-b3.png)
+> ![Escolhendo arquivo Excel](exportar-excel.png)
+> ![Upload no Open B3](upload-openb3.png)
+> ![Dashboard Gerado](dashboard-gerado.png)
+
+Com o arquivo `.xlsx` gerado, basta arrastar e soltar na interface do Open B3! A plataforma montará seu resumo patrimonial instantaneamente e disponibilizará o botão para exportar a planilha final detalhada para sua declaração de Imposto de Renda.
 
 ---
 
-### Ideia do projeto
+## � Declaração de Imposto de Renda (Relatório Excel)
 
-Hoje a b3 não da suporte mais a integração pela api oficial, apenas sendo possível exportar o xlsx. Para não ter que pagar nenhuma calculadora de IR, é possível utilizar a B3 e exportar o xlsx ou outras plataformas e utilizar o script para calcular.
+O cálculo de Imposto de Renda (IR) é um dos recursos originais mais fortes do projeto. Ao clicar no botão **Exportar XLSX (Imposto de Renda)** na interface, os dados extraídos geram abas prontas para sua declaração:
 
-## Instalação
+- **Cálculo de Preço Médio e Custo:** Consolida todas as suas múltiplas entradas de compra/venda, controlando as parcelas residuais pelo valor do preço médio exato.
+- **Posição em 31/12:** Gera planilhas listando exatamente quanto você tinha no encerramento de cada ano, algo essencial para o preenchimento da aba de "Bens e Direitos".
+- **Lucro/Prejuízo de Vendas (Mensal e Anual):** Informa de forma detalhada as operações onde ocorreu lucro e prejuízo líquido apurado nas baixas de ativos, útil para o preenchimento da aba "Renda Variável".
+
+---
+
+## �💻 Como rodar em 3 comandos
+
+O uso de Docker torna tudo padronizado. Execute na raiz do projeto:
 
 ```bash
-pip install pandas openpyxl
+chmod +x run.sh
+./run.sh --build
 ```
 
----
-
-## Como usar
-
-### 1. Exporte suas negociações
-
-**Opção A — Exportar do Investidor B3 (ações nacionais)**
-
-Acesse https://www.investidor.b3.com.br/extrato/negociacao, selecione o período e exporte o Excel.
-
-![Tela de negociações do Investidor B3](docs/b3-tela-negociacao.png)
-
-![Modal de exportação do período](docs/b3-modal-exportar.png)
-
-Salve como `nacional.xlsx` na pasta do script.
-
-**Opção B — Exportar do Status Invest (todos os ativos + internacional)**
-
-Exporte o histórico de operações do Status Invest e salve como `status-invest.xlsx`. O script detecta automaticamente a categoria de cada ativo:
-
-| Categoria no arquivo | Mercado no relatório |
-|---|---|
-| Ações, FII, ETF, BDR | Nacional |
-| Stocks, ETF Exterior | Internacional |
-| Tesouro direto | Tesouro Direto |
-
-**Opção C — Arquivo da corretora (ativos internacionais)**
-
-Exportado pela corretora (Inter, Apex, etc.) com as colunas: `Data operação`, `Código Ativo`, `Operação C/V`, `Quantidade`, `Preço unitário`. Salve como `internacional.xlsx`.
+Acesse no seu navegador: [http://localhost:5000/](http://localhost:5000/) ou `http://172.19.0.2:5000/`
 
 ---
 
-### 2. Configure o script
+## 🚧 Próximas Etapas (Roadmap)
 
-Abra `seven-biz-calculate.py` e ajuste as variáveis no topo:
+O projeto ainda está recebendo novas implementações. A lista de recursos a serem concluídos em breve inclui:
 
-```python
-ARQUIVO_NACIONAL      = "nacional.xlsx"       # ou None
-ARQUIVO_INTERNACIONAL = "internacional.xlsx"  # ou None
-ARQUIVO_STATUS_INVEST = "status-invest.xlsx"  # ou None
-```
-
-Os três podem ser usados juntos ou separados.
-
-### 3. Execute
-
-```bash
-python3 seven-biz-calculate.py
-```
-
-Gera o arquivo `resultado_ir.xlsx` com as abas:
-
-| Aba | Conteúdo |
-|---|---|
-| Carteira Atual | Posição atual: qtd, custo total, preço médio |
-| Vendas XXXX | Detalhe de cada venda do ano |
-| Resumo XXXX | Posição em 31/12 + resultado das vendas — use para declarar o IR |
-| Todas as Vendas | Histórico completo de vendas |
-
----
-
-## Observações
-
-- O preço médio é cumulativo entre anos: compras de 2022 afetam o preço médio numa venda de 2024.
-- Cada ano é independente para fins de IR. Lucros e prejuízos de anos diferentes não se compensam.
-- Desdobramentos (splits) não são calculados automaticamente. Se um ativo sofreu split, ajuste manualmente os dados de compra antes de rodar o script.
-- Os arquivos `nacional.xlsx`, `internacional.xlsx`, `status-invest.xlsx` e `resultado_ir.xlsx` estão no `.gitignore`.
-
----
-
-## Roadmap
-
-- Suporte automático a desdobramentos (splits e inplits)
-- Agrupamento por mês para cálculo de imposto mensal sobre day trade
-- Sugestão de DARF a pagar por mês
-- Emular um navegador via [req](https://github.com/imroc/req) em go, logar na b3 e puxar os dados automatizando o processo
-- CLI completa, extração via pdf, customização de local de preenchimento do local do IR
-  
-
----
-
-## Contribuindo
-
-Pull requests são bem-vindos. Para mudanças maiores, abra uma issue primeiro para discutir o que você gostaria de mudar.
-
----
-
-## Licença
-
-[Apache 2.0](LICENSE)
+- [ ] **Tratamento de Desdobramentos e Grupamentos:** Ajustar automaticamente as quantidades e os preços médios quando ocorrerem splits ou inplits nas companhias.
+- [ ] **Buscador de Dados da B3 ao Vivo:** Puxar informações e indicadores extras diretamente da internet (cotação do momento, setores, gráficos de variação).
+- [ ] **Controle de Proventos:** Integrar e exibir os dividendos e JSCP a partir das informações consolidadas da bolsa.
 

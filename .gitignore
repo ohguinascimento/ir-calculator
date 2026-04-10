@@ -2,3 +2,6 @@ internacional*
 nacional*
 status-invest*
 resultado_ir*
+.env
+*.pyc
+*__pycache__/
