@@ -15,10 +15,10 @@ Para popular seu dashboard, você precisa apenas do arquivo de negociações emi
 
 > **Imagens de Referência do Processo:**
 > 
-> ![Baixando Extrato B3](extrato-b3.png)
-> ![Escolhendo arquivo Excel](exportar-excel.png)
-> ![Upload no Open B3](upload-openb3.png)
-> ![Dashboard Gerado](dashboard-gerado.png)
+> ![Tela de Negociação B3](docs/b3-tela-negociacao.png)
+> ![Baixando o Extrato em Excel](docs/b3-modal-exportar.png)
+> ![Dashboard Open B3](docs/site-example.png)
+> ![Planilha Gerada para Imposto de Renda](docs/ir-xlsx.png)
 
 Com o arquivo `.xlsx` gerado, basta arrastar e soltar na interface do Open B3! A plataforma montará seu resumo patrimonial instantaneamente e disponibilizará o botão para exportar a planilha final detalhada para sua declaração de Imposto de Renda.
 
