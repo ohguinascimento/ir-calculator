@@ -58,7 +58,7 @@ O projeto ainda está recebendo novas implementações. A lista de recursos a se
 
 ---
 
-## 🤝 Como Contribuir
+##  Como Contribuir
 
 Sendo um projeto com o código totalmente aberto (**Open Source**), contribuições da comunidade são sempre muito bem-vindas! Seja com novas ideias, ajustes visuais ou lógicas no backend. Para contribuir:
 
@@ -69,4 +69,10 @@ Sendo um projeto com o código totalmente aberto (**Open Source**), contribuiç�
 5. Abra um novo **Pull Request (PR)**!
 
 *O processo de aceitação se resume a uma análise inicial que estou fazendo pessoalmente (revisando logicamente os PRs abertos).* Sinta-se à vontade para criar uma *Issue* em caso de sugestões de recursos ou problemas encontrados!
+
+---
+
+## 📄 Licença
+
+Este projeto está licenciado sob a **Licença MIT**. Sinta-se livre para usar, modificar e distribuir o código conforme necessário. Para mais detalhes, consulte o arquivo [LICENSE](LICENSE) do repositório.
 
