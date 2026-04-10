@@ -4,7 +4,7 @@ Uma plataforma web **rápida e minimalista**, construída em **Python e com pouc
 
 Nesta plataforma você pode importar os dados oficiais da bolsa para **listar seus investimentos**, **calcular o preço médio automaticamente**, visualizar **gráficos de alocação**, realizar **análises de patrimônio e rentabilidade** e, como recurso principal, **exportar os relatórios detalhados diretamente para a declaração do Imposto de Renda (IR)**.
 
-Para pegar o histórico da b3, utilizei o [cotações históricas](https://www.b3.com.br/pt_br/market-data-e-indices/servicos-de-dados/market-data/historico/mercado-a-vista/cotacoes-historicas/)
+Para pegar o histórico de cotações da b3, utilizei o [cotações históricas](https://www.b3.com.br/pt_br/market-data-e-indices/servicos-de-dados/market-data/historico/mercado-a-vista/cotacoes-historicas/)
 
 ## Como Funciona (Passo a Passo de Exportação)
 
